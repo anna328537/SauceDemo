@@ -12,9 +12,9 @@
 - [ ] 確認 CI 用 headless 模式執行瀏覽器
 
 ## 測試批次（依 docs/test_plan.md）
-- [ ] 批次 2：INV + CART 測試案例
-- [ ] 批次 3：CHKINFO + CHKOVR + CHKDONE 測試案例
-- [ ] 批次 4：E2E + NFR 測試案例（TC-E2E-001 對應主線所有 REQ）
-- [ ] 批次 5：覆蓋檢查
+- [x] 批次 2：INV + CART 測試案例
+- [x] 批次 3：CHKINFO + CHKOVR + CHKDONE 測試案例
+- [x] 批次 4：E2E + NFR 測試案例（TC-E2E-001 對應主線所有 REQ）
+- [x] 批次 5：覆蓋檢查
 - [ ] 批次 6：Codegen 錄製 E2E 流程，交給 agent 拆進分層
 - [ ] 批次 7：寫測試、執行、回填 Excel
