@@ -5,3 +5,19 @@
 # testcase/login/test_login.py 的 test_login_page_elements（TC-LOGIN-001）用：一筆 = 在密碼欄輸入一段文字，確認以遮罩顯示（不送出）
 ui_login_password_mask_cases:
   - mask_text: test
+
+# ===== 側邊選單：Reset App State 清空購物車 =====
+# testcase/menu/test_menu.py 的 test_reset_app_state_clears_cart（TC-MENU-006）用：一筆 = 先加入這些商品，再 Reset，確認購物車清空
+ui_menu_reset_cart_cases:
+  - cart_items:
+      - Sauce Labs Backpack
+  - cart_items:
+      - Sauce Labs Backpack
+      - Sauce Labs Bike Light
+      - Sauce Labs Bolt T-Shirt
+
+# ===== 側邊選單：Reset App State 後按鈕狀態（BUG-01，xfail） =====
+# testcase/menu/test_menu.py 的 test_reset_app_state_restores_buttons（TC-MENU-007）用：一筆 = 先加入這些商品，再 Reset，確認按鈕變回 Add to cart
+ui_menu_reset_button_cases:
+  - cart_items:
+      - Sauce Labs Backpack
