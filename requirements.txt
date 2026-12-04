@@ -4,3 +4,4 @@ pydantic
 pyyaml
 pytest-playwright
 allure-pytest
+openpyxl
