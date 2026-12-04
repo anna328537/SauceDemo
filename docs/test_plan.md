@@ -96,9 +96,9 @@
 | 批次 | 內容 | 狀態 |
 |---|---|---|
 | 1 | LOGIN + MENU 測試案例；LOGIN 自動化 | 已完成 |
-| 2 | INV + CART 測試案例 | 未開始 |
-| 3 | CHKINFO + CHKOVR + CHKDONE 測試案例 | 未開始 |
-| 4 | E2E + NFR 測試案例（TC-E2E-001 對應主線所有 REQ） | 未開始 |
-| 5 | 覆蓋檢查：每條本次範圍內的 REQ 至少對應一筆 TC | 未開始 |
+| 2 | INV + CART 測試案例 | 已完成 |
+| 3 | CHKINFO + CHKOVR + CHKDONE 測試案例 | 已完成 |
+| 4 | E2E + NFR 測試案例（TC-E2E-001 對應主線所有 REQ） | 已完成 |
+| 5 | 覆蓋檢查：每條本次範圍內的 REQ 至少對應一筆 TC | 已完成 |
 | 6 | Codegen 錄製 E2E 流程，交給 agent 拆進分層 | 未開始 |
 | 7 | 寫測試、執行、回填 Excel | 未開始 |
