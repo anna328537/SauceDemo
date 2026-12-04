@@ -1,0 +1,7 @@
+# SauceDemo UI 測試資料
+# 帳號密碼不放這裡，放在 config/token.json（由 get_token fixture 讀取）
+
+# ===== 登入頁：密碼欄遮罩 =====
+# testcase/login/test_login.py 的 test_login_page_elements（TC-LOGIN-001）用：一筆 = 在密碼欄輸入一段文字，確認以遮罩顯示（不送出）
+ui_login_password_mask_cases:
+  - mask_text: test

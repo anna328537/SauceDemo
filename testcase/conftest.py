@@ -5,6 +5,10 @@ from pathlib import Path
 
 import allure
 import pytest
+from playwright.sync_api import sync_playwright
+
+from page_object.playwright_driver.playwright_driver import PlaywrightDriver
+from service.ui_service.login_service import LoginService
 from utilities.config_reader import ConfigReader
 
 
@@ -23,6 +27,48 @@ def get_token():
         raise FileNotFoundError(f'找不到機密檔：{token_path}，請依上方格式自行建立')
     with open(token_path, encoding='utf-8') as f:
         return json.load(f)
+
+
+# ===== UI 共用 fixture：多個測試資料夾（login、menu…）都會用到，所以放最上層 =====
+@pytest.fixture(scope='session')
+def base_url(get_config):
+    # 網址屬於環境設定，放在 config/config.ini 的 [saucedemo_ui]
+    return get_config.get('saucedemo_ui', 'base_url')
+
+
+@pytest.fixture(scope='session')
+def get_browser():
+    # 整次執行只開一個瀏覽器；每個測試在裡面開自己的 browser context（get_driver）
+    # headless=False：本機執行時可以在螢幕上看到測試畫面（CI 要改 headless，見 TODO.md）
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        yield browser
+        browser.close()
+
+
+@pytest.fixture
+def get_driver(request, get_browser, base_url):
+    # function scope：每個測試都有獨立的 browser context（購物車等狀態不會互相影響），從登入頁開始
+    driver = PlaywrightDriver(get_browser, base_url)
+    # 掛在這個測試（request.node）身上，測試失敗時 pytest_runtest_makereport 才拿得到 driver 自動截圖
+    request.node._driver_for_screenshot = driver
+    try:
+        yield driver
+    finally:
+        driver.close()
+
+
+@pytest.fixture
+def get_login_service(get_driver, base_url):
+    return LoginService(get_driver, base_url)
+
+
+@pytest.fixture
+def logged_in(get_login_service, get_token):
+    # 前置作業：用 UI 以 standard_user 登入，停在商品列表頁
+    # 給「登入不是主測」的測試用（例如 TC-LOGIN-003、MENU）；帳密由 get_token 從 config/token.json 讀取
+    account = get_token['saucedemo_ui']
+    get_login_service.login_and_verify(username=account['username'], password=account['password'])
 
 # ===== UI 測試失敗時自動截圖，附到 allure 報告） =====
 # pytest_runtest_makereport 是 pytest 的 hook：每個測試的 setup、call（測試本體）、teardown 跑完都會呼叫一次
