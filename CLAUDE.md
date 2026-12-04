@@ -35,10 +35,12 @@ SauceDemo（https://www.saucedemo.com/）自動化測試作品集：pytest + Pla
 - 測試範圍、優先級與自動化標準以 `docs/test_plan.md` 為準；產生測試案例前要先讀它。
 - 測試案例只放 `docs/test_cases.xlsx`，不另外維護 Markdown 版本。
   - 工作表：說明、各模組一張（例如 LOGIN、INV、CART、CHKINFO、CHKOVR、CHKDONE、MENU、E2E）、需求追溯、缺陷清單。
-  - 模組工作表欄位：TC 編號、標題、對應需求、測試類型（正向／負向／邊界）、優先級（P0／P1／P2）、前置條件、測試資料、步驟、預期結果、自動化（是／否／xfail）、對應測試函式、執行狀態（未執行／Pass／Fail／Blocked）、備註／BUG 編號。
+  - 模組工作表欄位：TC 編號、標題、對應需求、測試類型（正向／負向／邊界）、優先級（P0／P1／P2）、前置條件、測試資料、步驟、預期結果、自動化（是／E2E／否／xfail）、對應測試函式、執行狀態（未執行／Pass／Fail／Blocked）、備註／BUG 編號。
   - TC 編號格式 `TC-功能-序號`，例如 `TC-LOGIN-001`。
 - 新增或修改測試案例時，在既有的 Excel 上更新，不要整份重新產生，以免蓋掉已經人工審核過的內容。
-- P0、P1 寫成自動化測試；P2 列為手動測試或 backlog；已知缺陷填 xfail。
+- P0、P1 由 E2E 測試涵蓋或寫成自動化測試；P2 列為手動測試或 backlog；已知缺陷填 xfail。
+  - 自動化欄位：是＝寫成自動化測試；E2E＝由 E2E 測試涵蓋，不另寫模組測試（備註填「由 TC-E2E-xxx 涵蓋」）；否＝手動測試／backlog；xfail＝受已知缺陷影響。
+  - 哪些需求由 E2E 涵蓋，以 `docs/test_plan.md` 第 3 節為準。
 - 自動化測試的 `@allure.title` 開頭放對應的 TC 編號，例如 `'TC-LOGIN-001 標準帳號登入成功'`。
 - 寫完測試後回填 Excel 的「對應測試函式」；執行後回填「執行狀態」。
 

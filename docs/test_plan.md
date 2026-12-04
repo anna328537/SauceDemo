@@ -39,11 +39,13 @@
 
 | 類別 | 優先級 | 測試案例 | 自動化 |
 |---|---|---|---|
-| E2E 主線用到的需求 | P0／P1 | 寫進 Excel | 自動化 |
+| E2E 主線用到的需求 | P0／P1 | 寫進 Excel | 由 TC-E2E-001 自動化涵蓋，不另寫模組測試；Excel 自動化欄填「E2E」，備註填「由 TC-E2E-001 涵蓋」 |
 | 次要功能 | P2 | 寫進 Excel | 不自動化，標手動測試 |
 | 已知缺陷 | 依所屬需求 | 寫進 Excel，備註填 BUG 編號 | xfail（`@pytest.mark.xfail`） |
 | LOGIN、MENU | 維持現有 Excel | 已完成，不再變動 | 維持現有 Excel |
 | 延後 | — | 不寫 | 不自動化 |
+
+- TC-E2E-001 為資料驅動，一組商品跑一次：(1) Sauce Labs Onesie；(2) Sauce Labs Backpack、Sauce Labs Bike Light、Test.allTheThings() T-Shirt (Red)（Item total $55.97、Tax $4.48、Total $60.45）；(3) 全部 6 項商品。
 
 ### 3.1 P0／P1 的判斷規則（E2E 主線）
 
@@ -58,7 +60,7 @@
 
 ## 4. 需求分類表
 
-### 4.1 E2E 主線（P0／P1，自動化）
+### 4.1 E2E 主線（P0／P1，由 TC-E2E-001 自動化涵蓋）
 
 | 模組 | 需求 |
 |---|---|
