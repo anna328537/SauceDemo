@@ -165,7 +165,7 @@
 | REQ-MENU-02 | 可回到商品列表 | 在任一登入後頁面點擊 All Items，網址變為 `/inventory.html` |
 | REQ-MENU-03 | 可登出 | 點擊 Logout 後，回到登入頁 `/`，顯示帳號、密碼欄位 |
 | REQ-MENU-04 | 可重置網站狀態 | 購物車有商品時點擊 Reset App State，購物車徽章不顯示、購物車清空，列表頁所有商品按鈕立即變回 Add to cart（**目前有已知缺陷**，見第 6 節） |
-| REQ-MENU-05 | 提供 About 連結 | 點擊 About 會連到 Sauce Labs 官網（只驗證連結網址，不驗證外部網站內容） |
+| REQ-MENU-05 | 提供 About 連結 | 點擊 About 會連到 Sauce Labs 官網 `https://saucelabs.com/`（只驗證連結網址，不驗證外部網站內容） |
 
 ---
 
