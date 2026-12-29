@@ -1,25 +1,14 @@
 import pytest
 
-from service.ui_service.cart_service import CartService
-from service.ui_service.inventory_service import InventoryService
 from service.ui_service.menu_service import MenuService
 from utilities.yaml_reader import YamlReader
 
 
-# ===== Service fixture：目前只有 menu 用，所以放這裡（之後 INV、CART 也要用時再移到上層） =====
+# ===== Service fixture：只有 menu 用，所以放這裡 =====
+# get_inventory_service、get_cart_service 因為 e2e 也要用，已移到 testcase/conftest.py
 @pytest.fixture
 def get_menu_service(get_driver, base_url):
     return MenuService(get_driver, base_url)
-
-
-@pytest.fixture
-def get_inventory_service(get_driver):
-    return InventoryService(get_driver)
-
-
-@pytest.fixture
-def get_cart_service(get_driver, base_url):
-    return CartService(get_driver, base_url)
 
 
 # ===== 前置作業 =====

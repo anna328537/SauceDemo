@@ -8,6 +8,8 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 from page_object.playwright_driver.playwright_driver import PlaywrightDriver
+from service.ui_service.cart_service import CartService
+from service.ui_service.inventory_service import InventoryService
 from service.ui_service.login_service import LoginService
 from utilities.config_reader import ConfigReader
 
@@ -61,6 +63,18 @@ def get_driver(request, get_browser, base_url):
 @pytest.fixture
 def get_login_service(get_driver, base_url):
     return LoginService(get_driver, base_url)
+
+
+@pytest.fixture
+def get_inventory_service(get_driver):
+    # menu、e2e 都會用到（2026-12-29 從 testcase/menu/conftest.py 移上來）
+    return InventoryService(get_driver)
+
+
+@pytest.fixture
+def get_cart_service(get_driver, base_url):
+    # menu、e2e 都會用到（2026-12-29 從 testcase/menu/conftest.py 移上來）
+    return CartService(get_driver, base_url)
 
 
 @pytest.fixture

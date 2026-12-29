@@ -21,3 +21,57 @@ ui_menu_reset_cart_cases:
 ui_menu_reset_button_cases:
   - cart_items:
       - Sauce Labs Backpack
+
+# ===== E2E：購買主線流程 =====
+# testcase/e2e/test_e2e.py 的 test_purchase_flow（TC-E2E-001）用：一筆 = 加入這組商品，從登入走到完成訂單一次
+# case_name：測試報告上的參數名稱；cart_items：依序加入的商品（名稱、價格）
+# item_total、tax、total：結帳總覽頁應顯示的金額（Tax = Item total × 8%，四捨五入到小數點後兩位）
+# 結帳資料用假名，不用真實姓名
+ui_e2e_purchase_cases:
+  - case_name: 1項_Onesie
+    checkout_info:
+      first_name: Test
+      last_name: User
+      postal_code: '12345'
+    cart_items:
+      - name: Sauce Labs Onesie
+        price: '$7.99'
+    item_total: '$7.99'
+    tax: '$0.64'
+    total: '$8.63'
+  - case_name: 3項
+    checkout_info:
+      first_name: Test
+      last_name: User
+      postal_code: '12345'
+    cart_items:
+      - name: Sauce Labs Backpack
+        price: '$29.99'
+      - name: Sauce Labs Bike Light
+        price: '$9.99'
+      - name: Test.allTheThings() T-Shirt (Red)
+        price: '$15.99'
+    item_total: '$55.97'
+    tax: '$4.48'
+    total: '$60.45'
+  - case_name: 6項_全部商品
+    checkout_info:
+      first_name: Test
+      last_name: User
+      postal_code: '12345'
+    cart_items:
+      - name: Sauce Labs Backpack
+        price: '$29.99'
+      - name: Sauce Labs Bike Light
+        price: '$9.99'
+      - name: Sauce Labs Bolt T-Shirt
+        price: '$15.99'
+      - name: Sauce Labs Fleece Jacket
+        price: '$49.99'
+      - name: Sauce Labs Onesie
+        price: '$7.99'
+      - name: Test.allTheThings() T-Shirt (Red)
+        price: '$15.99'
+    item_total: '$129.94'
+    tax: '$10.40'
+    total: '$140.34'
