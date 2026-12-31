@@ -21,9 +21,23 @@ def build_e2e_purchase_params():
             for c in ui_yaml_data.get('ui_e2e_purchase_cases')]
 
 
+# 移除一件後再購買：從 yaml 的 ui_e2e_remove_cases 讀取
+def build_e2e_remove_params():
+    return [pytest.param(c, id=c['case_name'])
+            for c in ui_yaml_data.get('ui_e2e_remove_cases')]
+
+
+# 取消結帳，加買後再購買：從 yaml 的 ui_e2e_cancel_cases 讀取
+def build_e2e_cancel_params():
+    return [pytest.param(c, id=c['case_name'])
+            for c in ui_yaml_data.get('ui_e2e_cancel_cases')]
+
+
 # 測試名稱 → (參數名稱, 參數)
 PARAMS = {
     'test_purchase_flow': ('purchase_case', build_e2e_purchase_params()),
+    'test_purchase_after_remove': ('remove_case', build_e2e_remove_params()),
+    'test_purchase_after_cancel': ('cancel_case', build_e2e_cancel_params()),
 }
 
 

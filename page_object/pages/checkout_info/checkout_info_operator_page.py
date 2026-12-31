@@ -4,7 +4,7 @@ from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 
 
 # 結帳資料頁 /checkout-step-one.html
-# 目前只放 E2E（TC-E2E-001）需要的元素
+# 目前只放 E2E 需要的元素
 # 定位於 2026-12-29 參考 Codegen 錄製結果，並用 Playwright 實際打開網站確認
 class CheckoutInfoLocator:
     # 頁面上的標題文字（Checkout: Your Information）
@@ -15,6 +15,7 @@ class CheckoutInfoLocator:
     input_last_name = CoreLocator(name='last_name', xpath='//*[@data-test="lastName"]')
     input_postal_code = CoreLocator(name='postal_code', xpath='//*[@data-test="postalCode"]')
     continue_button = CoreLocator(name='continue_button', xpath='//*[@data-test="continue"]')
+    cancel_button = CoreLocator(name='cancel_button', xpath='//*[@data-test="cancel"]')
 
 
 class CheckoutInfoOperator(CorePage[PlaywrightDriver]):
@@ -30,6 +31,9 @@ class CheckoutInfoOperator(CorePage[PlaywrightDriver]):
 
     def click_continue(self):
         self._driver.find_element(CheckoutInfoLocator.continue_button).click()
+
+    def click_cancel(self):
+        self._driver.find_element(CheckoutInfoLocator.cancel_button).click()
 
     # ===== 讀取 =====
     def get_current_url(self):

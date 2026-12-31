@@ -3,6 +3,7 @@ import allure
 from page_object.pages.cart.cart_operator_page import CartOperator
 from page_object.pages.checkout_info.checkout_info_operator_page import CheckoutInfoOperator
 from page_object.pages.header.header_operator_page import HeaderOperator
+from page_object.pages.inventory.inventory_operator_page import InventoryOperator
 from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 
 
@@ -13,12 +14,15 @@ class CartService:
     CART_PATH = 'cart.html'
     CHECKOUT_INFO_TITLE = 'Checkout: Your Information'
     CHECKOUT_INFO_PATH = 'checkout-step-one.html'
+    INVENTORY_TITLE = 'Products'
+    INVENTORY_PATH = 'inventory.html'
 
     def __init__(self, driver: PlaywrightDriver, base_url):
         self.base_url = base_url
         self.cart_operator = CartOperator(driver)
         self.header_operator = HeaderOperator(driver)
         self.checkout_info_operator = CheckoutInfoOperator(driver)
+        self.inventory_operator = InventoryOperator(driver)
 
     @allure.step('UI 點擊購物車圖示進入購物車頁')
     def open_cart_page_and_verify(self):
@@ -47,6 +51,28 @@ class CartService:
         assert quantities == ['1'] * len(expected_items), f'每項商品 QTY 應為 1，實際為 {quantities}'
         self._verify_cart_badge(len(expected_items))
         return items
+
+    @allure.step('UI 從購物車移除商品 {item_name}')
+    def remove_item_from_cart_and_verify(self, item_name, expected_count):
+        # TC-E2E-002（REQ-CART-02）：要在購物車頁呼叫
+        # 該商品從購物車消失，徽章數字等於移除後的商品數 expected_count；回傳購物車剩下的商品名稱
+        self.cart_operator.click_remove(item_name)
+        assert self.cart_operator.is_item_hidden(item_name), f'移除後購物車仍有 {item_name}'
+        self._verify_cart_badge(expected_count)
+        return self.cart_operator.get_item_names()
+
+    @allure.step('UI 點擊 Continue Shopping 回到商品列表')
+    def continue_shopping_and_verify(self, expected_count):
+        # TC-E2E-003（REQ-CART-03）：要在購物車頁呼叫
+        # 回到商品列表頁，徽章數字仍等於 expected_count；回傳頁面標題文字
+        self.cart_operator.click_continue_shopping()
+        title = self.inventory_operator.get_title_text()
+        expected_url = f'{self.base_url}{self.INVENTORY_PATH}'
+        current_url = self.inventory_operator.get_current_url()
+        assert current_url == expected_url, f'網址應為 {expected_url}，實際為 {current_url}'
+        assert title == self.INVENTORY_TITLE, f'頁面標題應為 {self.INVENTORY_TITLE}，實際為 {title}'
+        self._verify_cart_badge(expected_count)
+        return title
 
     @allure.step('UI 點擊 Checkout 進入結帳資料頁')
     def go_to_checkout_and_verify(self, expected_count):

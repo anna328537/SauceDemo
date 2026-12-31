@@ -13,20 +13,8 @@ def get_menu_service(get_driver, base_url):
 
 # ===== 前置作業 =====
 @pytest.fixture
-def menu_opened(logged_in, get_menu_service):
-    # 已登入、位於商品列表頁，側邊選單已開啟（TC-MENU-002）
-    get_menu_service.open_menu_and_verify()
-
-
-@pytest.fixture
-def on_cart_page(logged_in, get_cart_service):
-    # 已登入、位於購物車頁（TC-MENU-003）
-    get_cart_service.open_cart_page_and_verify()
-
-
-@pytest.fixture
 def cart_with_items(logged_in, get_inventory_service, cart_items):
-    # 已登入、位於商品列表頁，購物車已加入 cart_items（TC-MENU-006、007）
+    # 已登入、位於商品列表頁，購物車已加入 cart_items（TC-MENU-002、003）
     # cart_items 由下方 PARAMS 從 yaml 帶入
     for item_name in cart_items:
         get_inventory_service.add_item_to_cart_and_verify(item_name)

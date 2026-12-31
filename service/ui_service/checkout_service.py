@@ -1,5 +1,6 @@
 import allure
 
+from page_object.pages.cart.cart_operator_page import CartOperator
 from page_object.pages.checkout_complete.checkout_complete_operator_page import CheckoutCompleteOperator
 from page_object.pages.checkout_info.checkout_info_operator_page import CheckoutInfoOperator
 from page_object.pages.checkout_overview.checkout_overview_operator_page import CheckoutOverviewOperator
@@ -13,6 +14,8 @@ from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 # 命名規則：動作_對象_..._and_verify；只給 Service 內部用的方法用底線開頭
 class CheckoutService:
     # 網站固定顯示的文字（依 PRD 驗收條件）
+    CART_TITLE = 'Your Cart'
+    CART_PATH = 'cart.html'
     OVERVIEW_TITLE = 'Checkout: Overview'
     OVERVIEW_PATH = 'checkout-step-two.html'
     PAYMENT_INFO = 'SauceCard #31337'
@@ -26,6 +29,7 @@ class CheckoutService:
 
     def __init__(self, driver: PlaywrightDriver, base_url):
         self.base_url = base_url
+        self.cart_operator = CartOperator(driver)
         self.checkout_info_operator = CheckoutInfoOperator(driver)
         self.checkout_overview_operator = CheckoutOverviewOperator(driver)
         self.checkout_complete_operator = CheckoutCompleteOperator(driver)
@@ -43,6 +47,18 @@ class CheckoutService:
         title = self.checkout_overview_operator.get_title_text()
         self._verify_url(self.OVERVIEW_PATH, self.checkout_overview_operator.get_current_url())
         assert title == self.OVERVIEW_TITLE, f'頁面標題應為 {self.OVERVIEW_TITLE}，實際為 {title}'
+        return title
+
+    @allure.step('UI 在結帳資料頁點擊 Cancel 回到購物車')
+    def cancel_checkout_and_verify(self, expected_count):
+        # TC-E2E-003（REQ-CHKINFO-03）：要在結帳資料頁呼叫
+        # 回到購物車頁，徽章數字仍等於 expected_count；回傳頁面標題文字
+        self.checkout_info_operator.click_cancel()
+        title = self.cart_operator.get_title_text()
+        self._verify_url(self.CART_PATH, self.cart_operator.get_current_url())
+        assert title == self.CART_TITLE, f'頁面標題應為 {self.CART_TITLE}，實際為 {title}'
+        count = int(self.header_operator.get_cart_badge_text())
+        assert count == expected_count, f'購物車徽章應為 {expected_count}，實際為 {count}'
         return title
 
     @allure.step('UI 讀取結帳總覽並確認明細與金額')

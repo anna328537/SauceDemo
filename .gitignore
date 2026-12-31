@@ -21,3 +21,9 @@ allure-report/
 
 # Codegen 錄製檔（含明文帳密，只供參考，不 commit）
 recordings/
+
+# 每次執行自動產生的 Excel 結果檔
+results/
+
+# 失敗時保留的 Playwright Trace（會錄到輸入的密碼，不 commit）
+traces/

@@ -1,3 +1,5 @@
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
 from page_object.core_page.core_element import CoreLocator
 from page_object.core_page.core_page import CorePage
 from page_object.playwright_driver.playwright_driver import PlaywrightDriver
@@ -29,6 +31,14 @@ class CartLocator:
         xpath='//*[@data-test="cart-contents-container"]//*[@data-test="inventory-item"]//*[@data-test="item-quantity"]')
 
     checkout_button = CoreLocator(name='checkout_button', xpath='//*[@data-test="checkout"]')
+    continue_shopping_button = CoreLocator(name='continue_shopping_button', xpath='//*[@data-test="continue-shopping"]')
+
+    # 依商品名稱找該商品的 Remove 按鈕（和商品列表頁相同做法：用畫面上的商品名稱找，不用自己轉代稱）
+    @staticmethod
+    def remove_button(item_name: str) -> CoreLocator:
+        return CoreLocator(
+            name=f'remove_button({item_name})',
+            xpath=f'//*[@data-test="cart-contents-container"]//*[@data-test="inventory-item"][.//*[@data-test="inventory-item-name" and normalize-space()="{item_name}"]]//button[starts-with(@data-test,"remove-")]')
 
 
 class CartOperator(CorePage[PlaywrightDriver]):
@@ -45,6 +55,21 @@ class CartOperator(CorePage[PlaywrightDriver]):
 
     def click_checkout(self):
         self._driver.find_element(CartLocator.checkout_button).click()
+
+    def click_continue_shopping(self):
+        self._driver.find_element(CartLocator.continue_shopping_button).click()
+
+    def click_remove(self, item_name):
+        self._driver.find_element(CartLocator.remove_button(item_name)).click()
+
+    def is_item_hidden(self, item_name, timeout=None):
+        # 等這項商品從購物車消失（以它的 Remove 按鈕消失判斷）；等不到就回傳 False
+        try:
+            self._driver.find_element(CartLocator.remove_button(item_name),
+                                      wait_until_element=False).wait_hidden(timeout=timeout)
+            return True
+        except PlaywrightTimeoutError:
+            return False
 
     # 多筆元素：框架的 find_element 只回傳單一元素，所以透過 driver 提供的 page 讀出全部文字
     # 不等待：要先呼叫 get_title_text 確認頁面已載入

@@ -34,15 +34,16 @@ SauceDemo（https://www.saucedemo.com/）自動化測試作品集：pytest + Pla
 - PRD 放 `docs/PRD.md`，每條需求有編號，格式 `REQ-功能-序號`，例如 `REQ-LOGIN-01`。
 - 測試範圍、優先級與自動化標準以 `docs/test_plan.md` 為準；產生測試案例前要先讀它。
 - 測試案例只放 `docs/test_cases.xlsx`，不另外維護 Markdown 版本。
-  - 工作表：說明、各模組一張（例如 LOGIN、INV、CART、CHKINFO、CHKOVR、CHKDONE、MENU、E2E）、需求追溯、缺陷清單。
-  - 模組工作表欄位：TC 編號、標題、對應需求、測試類型（正向／負向／邊界）、優先級（P0／P1／P2）、前置條件、測試資料、步驟、預期結果、自動化（是／E2E／否／xfail）、對應測試函式、執行狀態（未執行／Pass／Fail／Blocked）、備註／BUG 編號。
+  - 工作表：說明、模組清單、功能測試（所有測試案例都在這張）。
+  - 功能測試欄位：模組、TC 編號、標題、對應需求、測試類型（正向／負向／邊界）、優先級（P0／P1）、為什麼要測、步驟、預期結果、自動化（是／否）、對應測試函式、執行狀態（未執行／Pass／Fail／待確認／無法測試）、失敗分類、備註／BUG 編號。
   - TC 編號格式 `TC-功能-序號`，例如 `TC-LOGIN-001`。
 - 新增或修改測試案例時，在既有的 Excel 上更新，不要整份重新產生，以免蓋掉已經人工審核過的內容。
-- P0、P1 由 E2E 測試涵蓋或寫成自動化測試；P2 列為手動測試或 backlog；已知缺陷填 xfail。
-  - 自動化欄位：是＝寫成自動化測試；E2E＝由 E2E 測試涵蓋，不另寫模組測試（備註填「由 TC-E2E-xxx 涵蓋」）；否＝手動測試／backlog；xfail＝受已知缺陷影響。
-  - 哪些需求由 E2E 涵蓋，以 `docs/test_plan.md` 第 3 節為準。
+- 自動化欄位只填「是／否」：是＝有對應的自動化測試（多筆案例可以共用同一個 E2E 測試函式）；否＝手動測試。
+  - 受已知缺陷影響的自動化案例仍填「是」，測試標 xfail，失敗分類填「產品缺陷」，備註填 BUG 編號。
+  - 哪些需求要測、哪些不測，以 `docs/test_plan.md` 第 4 節為準。
 - 自動化測試的 `@allure.title` 開頭放對應的 TC 編號，例如 `'TC-LOGIN-001 標準帳號登入成功'`。
-- 寫完測試後回填 Excel 的「對應測試函式」；執行後回填「執行狀態」。
+- 寫完測試後回填 Excel 的「對應測試函式」（只填函式名稱，例如 `test_login_success`）。
+- 自動化的執行結果由 `utilities/excel_result_writer.py` 另存到 `results/`（不 commit），不回填 `docs/test_cases.xlsx`；手動測試的結果直接填在 `docs/test_cases.xlsx`。
 
 ## 分層架構
 
@@ -92,7 +93,8 @@ SauceDemo（https://www.saucedemo.com/）自動化測試作品集：pytest + Pla
   - severity 對應測試案例優先級：P0 → `CRITICAL`、P1 → `NORMAL`。
 - **Service**：步驟寫在方法上，用 `@allure.step('…')` 裝飾器；名稱帶入參數，例如 `'UI 將商品 {item_name} 加入購物車'`；名稱前加 `UI`。
 - 需要留存畫面時，在測試裡用 `attach_screenshot` 截圖。
-- 失敗截圖、產生報告已經由 `testcase/conftest.py` 的 hook 自動處理，測試裡不另外寫。
+- 測試結束時的截圖（成功、失敗都截）、產生報告已經由 `testcase/conftest.py` 的 hook 自動處理，測試裡不另外寫。
+- 失敗時的 Playwright Trace 由 `testcase/conftest.py` 自動存到 `traces/`；內容包含輸入的密碼，不可 commit，也不附加到 allure 報告。
 - `pytest.ini` **不加** `--clean-alluredir`，要保留歷次結果。
 
 ## 測試寫法

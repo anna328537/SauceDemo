@@ -7,8 +7,8 @@
 | 產品名稱 | Swag Labs 線上購物平台（Web 版） |
 | 測試目標網站 | https://www.saucedemo.com/ |
 | 適用角色 | 一般使用者（測試帳號 `standard_user`，密碼見登入頁） |
-| 文件版本 | v1.2 |
-| 更新日期 | 2026-12-04 |
+| 文件版本 | v1.3 |
+| 更新日期 | 2026-12-29 |
 
 ### 需求編號規則
 
@@ -33,12 +33,13 @@
 ### 2.1 本次範圍
 
 - 使用 `standard_user` 帳號的**正向流程**：登入、瀏覽與排序商品、加入與移除購物車、結帳、側邊選單操作（登出、重置狀態）。
+- 兩種錯誤處理：密碼錯誤（REQ-LOGIN-04）、First Name 空白（REQ-CHKINFO-04）。
 
 ### 2.2 不在本次範圍（列為下一期）
 
-- 錯誤帳號或密碼、欄位空白時的錯誤訊息
+- 帳號錯誤、登入欄位空白時的錯誤訊息
 - 異常帳號：`locked_out_user`、`problem_user`、`performance_glitch_user`、`error_user`、`visual_user`
-- 結帳資訊欄位空白或格式錯誤的驗證
+- 結帳資訊其他欄位空白、欄位格式錯誤的驗證
 - 未登入直接開啟登入後頁面的權限檢查
 - 外部連結內容（例如 About 連到的 Sauce Labs 官網）
 - 視覺版面、多語系、行動裝置版面、效能
@@ -82,6 +83,7 @@
 | REQ-LOGIN-01 | 登入頁提供帳號、密碼輸入欄位與登入按鈕 | 頁面顯示 Username 輸入框、Password 輸入框（輸入內容以遮罩顯示）、Login 按鈕 |
 | REQ-LOGIN-02 | 使用正確帳號密碼可以登入 | 輸入 `standard_user` 與正確密碼、點擊 Login 後，網址變為 `/inventory.html`，頁面標題顯示 `Products` |
 | REQ-LOGIN-03 | 登入後頁首顯示網站名稱 | 頁首顯示 `Swag Labs` |
+| REQ-LOGIN-04 | 密碼錯誤時不能登入 | 輸入 `standard_user` 與錯誤密碼、點擊 Login 後，停在登入頁 `/`，顯示 `Epic sadface: Username and password do not match any user in this service` |
 
 ### 4.2 商品列表（INV）
 
@@ -136,6 +138,7 @@
 | REQ-CHKINFO-01 | 提供收件人資料欄位 | 頁面標題為 `Checkout: Your Information`；顯示 First Name、Last Name、Zip/Postal Code 輸入框 |
 | REQ-CHKINFO-02 | 填寫完整資料可繼續 | 三個欄位都填寫有效內容、點擊 Continue 後，網址變為 `/checkout-step-two.html` |
 | REQ-CHKINFO-03 | 可取消結帳 | 點擊 Cancel 後，回到 `/cart.html`，購物車內容保留 |
+| REQ-CHKINFO-04 | First Name 空白時不能繼續 | First Name 留空、其他欄位已填寫、點擊 Continue 後，停在 `/checkout-step-one.html`，顯示 `Error: First Name is required` |
 
 ### 4.6 結帳總覽（CHKOVR）
 
@@ -187,6 +190,13 @@
 | REQ-CHKOVR-03 ~ 05 | 購買 Backpack（$29.99）、Bike Light（$9.99）、Test.allTheThings() T-Shirt（$15.99）後進入總覽頁 | Item total $55.97、Tax $4.48、Total $60.45，與計算結果一致；4.4776 顯示為 4.48，排除無條件捨去 |
 | REQ-CHKOVR-07 | 在總覽頁點擊 Cancel | 回到商品列表頁 |
 | REQ-MENU-04 | 購物車有商品時點擊 Reset App State | 徽章消失，但列表頁按鈕仍顯示 Remove，重新整理頁面後才變回 Add to cart |
+
+### 6.1.1 手動驗證紀錄（2026-12-29）
+
+| 對應需求 | 驗證方式 | 結果 |
+|---|---|---|
+| REQ-LOGIN-04 | 輸入 standard_user 與錯誤密碼 `123`，點擊 Login | 停在登入頁，顯示 `Epic sadface: Username and password do not match any user in this service` |
+| REQ-CHKINFO-04 | First Name 留空，Last Name 填 user、Zip 填 12345，點擊 Continue | 停在結帳資訊頁，顯示 `Error: First Name is required` |
 
 ### 6.2 已知缺陷
 
